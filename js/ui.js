@@ -49,13 +49,8 @@ export function renderMenu(categories, cart, onUpdate) {
     }
   }
   
-  // Helper function: add a click listener to one card.
-  // This exists to create a separate "scope" for each item.
   function addClickToCard(card, item, cart, onUpdate) {
     card.addEventListener("click", function (evt) {
-      // evt is the Event object
-      // evt.target is the actual element that was clicked.
-      // .closest() walks up the DOM tree to find a matching parent.
       var btn = evt.target.closest(".add-btn, .menu-card");
       if (!btn) return;
   
@@ -63,8 +58,7 @@ export function renderMenu(categories, cart, onUpdate) {
       cart.addItem(item);
       onUpdate();
   
-      // Brief flash animation of card after added dishes to cart.
-      // Add a CSS class, remove it after 300ms
+      // Short flash animation of card after added dishes to cart.
       card.classList.add("added");
       setTimeout(function () {
         card.classList.remove("added");
@@ -101,8 +95,6 @@ export function renderMenu(categories, cart, onUpdate) {
         li.className = "cart-entry";
   
         // Ternary operator (? :):
-        // condition ? value_if_true : value_if_false
-        // If quantity > 1, show "×2"; otherwise show nothing
         var qtyLabel = entry.qty > 1 ? " ×" + entry.qty : "";
   
         li.innerHTML =
@@ -126,7 +118,7 @@ export function renderMenu(categories, cart, onUpdate) {
     totalEl.textContent    = "$" + cart.total().toFixed(2);
   }
   
-  // Helper: add remove-button click listener (avoids closure issue with var)
+  // Add remove-button click listener (avoids closure issue with var)
   function addRemoveListener(li, itemId, cart, onUpdate) {
     var btn = li.querySelector(".remove-btn");
     btn.addEventListener("click", function () {
