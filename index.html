@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍽️ Restaurant Order Simulator</title>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <!--  Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="logo">🍽️</span>
+        <div>
+          <h1>Restaurant Order Simulator</h1>
+          <p class="tagline">Browse the menu, try the mystery box, and place your order!</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main layout -->
+    <div class="app-body">
+
+      <!-- Left: Mystery Box + Menu -->
+      <main class="menu-section">
+
+        <!-- 🎁 Mystery Box area (JavaScript fills this in) -->
+        <div id="mystery-container" class="mystery-container"></div>
+
+        <!-- Menu loading status -->
+        <p id="menu-status" class="menu-status">Loading menu from server…</p>
+
+        <!-- Menu cards get inserted here by JavaScript -->
+        <div id="menu-grid"></div>
+      </main>
+
+      <!-- Right: Cart sidebar -->
+      <aside id="cart-sidebar" class="cart-sidebar">
+        <h2 class="cart-title">Your Order</h2>
+
+        <p id="cart-empty" class="cart-empty">
+          Your cart is empty.<br>Add dishes from the menu!
+        </p>
+        <p id="cart-error" class="cart-error" hidden></p>
+
+        <ul id="cart-items" class="cart-items"></ul>
+
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Tax (8%)</span>
+            <span id="cart-tax">$0.00</span>
+          </div>
+          <div class="total-row total-grand">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+
+        <button id="place-order-btn" class="place-btn" disabled>
+          Place Order
+        </button>
+      </aside>
+    </div>
+
+    <!-- Confirmation modal (popup) -->
+    <div id="confirm-modal" class="modal-backdrop">
+      <div class="modal-box">
+        <div class="modal-emoji">🎉</div>
+        <h2>Order Placed!</h2>
+        <p class="modal-order-num">Order <strong id="confirm-number"></strong></p>
+        <ul id="confirm-items" class="confirm-items"></ul>
+        <p class="modal-total">Total: <strong id="confirm-total"></strong></p>
+        <p class="modal-time">Placed at <span id="confirm-time"></span></p>
+        <button id="confirm-close" class="close-btn">Start a New Order</button>
+      </div>
+    </div>
+
+  </body>
+</html>
