@@ -99,7 +99,7 @@ export class MysteryBox {
       }, 1000);
     });
 
-    // ── .then() runs after the Promise is fulfilled ──────────────
+    // .then() runs after the Promise is fulfilled
     // This is where dish reveals
     shakePromise.then(function () {
       // Stop the shake animation
